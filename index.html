@@ -1647,9 +1647,10 @@
         most other agents.
       </p>
       <dl class="install">
-        <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">marketplace</span> <span class="tok">add</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin marketplace add adityaarakeri/Astack" hidden>copy</button></dd></div>
+        <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">curl</span> <span class="tok">-fsSLO</span> <span class="tok">https://raw.githubusercontent.com/adityaarakeri/Astack/main/install.sh</span> <span class="tok">&amp;&amp;</span> <span class="tok">sh</span> <span class="tok">install.sh</span> <span class="tok">-g</span></code><button class="copy-btn" type="button" data-copy="curl -fsSLO https://raw.githubusercontent.com/adityaarakeri/Astack/main/install.sh &amp;&amp; sh install.sh -g" hidden>copy</button></dd></div>
+        <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">astack</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install astack --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
       </dl>
-      <p class="install-note">Adds the marketplace plugins to <code>/plugin</code>. Other agents, and the two standalone skills: each has an <code>npx skills</code> line in the catalog.</p>
+      <p class="install-note">Any agent (Codex, Cursor, OpenCode, Copilot, Claude Code): <code>install.sh</code> runs one <code>npx skills add</code> per plugin; read it first, and add <code>-y</code> to skip prompts. In Claude Code, <code>/plugin</code> installs the same catalog as one bundle. The two standalone skills install separately, from the catalog.</p>
 
       <div class="shelf-grid">
 
