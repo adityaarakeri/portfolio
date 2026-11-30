@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Builds config. The live site (adityaarakeri.me) is
+  // served by GitHub Pages; this Worker publishes the same static files.
+  // "name" must match the Worker name in the Cloudflare dashboard.
+  "name": "portfolio",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "."
+  }
+}
