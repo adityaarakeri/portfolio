@@ -1,0 +1,10 @@
+# Repo files that are not part of the site (wrangler.jsonc assets = ".")
+.git
+.gitignore
+.assetsignore
+.wrangler
+wrangler.jsonc
+CNAME
+.DS_Store
+BEFORE_DEPLOY.md
+update.md

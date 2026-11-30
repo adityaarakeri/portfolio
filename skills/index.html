@@ -442,7 +442,7 @@
       <ul class="nav-links">
         <li><a href="/#projects">Projects</a></li>
         <li><a href="/#posts">Writing</a></li>
-        <li><a href="https://github.com/adityaarakeri/skills" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in new tab)</span></a></li>
+        <li><a href="https://github.com/adityaarakeri/Astack" target="_blank" rel="noopener">Source<span class="sr-only"> (opens in new tab)</span></a></li>
       </ul>
     </nav>
 
@@ -456,15 +456,15 @@
       </p>
       <div class="quick-install">
         <dl class="install">
-          <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">marketplace</span> <span class="tok">add</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin marketplace add adityaarakeri/skills" hidden>copy</button></dd></div>
+          <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">marketplace</span> <span class="tok">add</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin marketplace add adityaarakeri/Astack" hidden>copy</button></dd></div>
         </dl>
-        <p class="quick-note">Adds the whole catalog to <code>/plugin</code> so you can browse and pick. Other agents: use the per-skill <code>npx skills</code> lines below.</p>
+        <p class="quick-note">Adds every marketplace plugin to <code>/plugin</code> so you can browse and pick. Other agents, and the standalone skills at the bottom: use the per-skill <code>npx skills</code> lines below.</p>
       </div>
     </header>
 
     <main class="catalog" id="catalog">
       <!-- catalog:start -->
-      <!-- Generated from adityaarakeri/skills/catalog.json by scripts/build_catalog.py. Edit the catalog, not this block. -->
+      <!-- Generated from adityaarakeri/Astack/catalog.json by scripts/build_catalog.py. Edit the catalog, not this block. -->
       <p class="catalog-count">7 plugins · 16 skills</p>
       <section class="skill-group" aria-labelledby="cat-engineering">
         <h2 class="group-title" id="cat-engineering">Engineering discipline</h2>
@@ -477,7 +477,7 @@
           <p class="card-tagline"><em>Makes a coding agent plan, test, and verify before shipping.</em></p>
           <p class="card-desc">Ten portable playbooks covering the whole loop: understand the repo, plan risky work, build test-first, debug scientifically, refactor safely, audit dead code, review the diff, prove completion, and keep git history clean.</p>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">senior-agent-skills</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install senior-agent-skills --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">senior-agent-skills</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install senior-agent-skills --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
             <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/senior-agent-skills</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/senior-agent-skills" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude Code, Codex, Antigravity, OpenCode, Copilot, Cursor</p>
@@ -491,7 +491,7 @@
           <p class="card-tagline"><em>Hands an agent one goal and stays out of the way.</em></p>
           <p class="card-desc">Goal-driven autonomous execution. The agent inspects the repo, picks the lowest-risk path, makes routine scope and naming calls itself, verifies the result, and reports once at the end. Platform safety gates still apply.</p>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">yolo</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install yolo --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">yolo</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install yolo --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
             <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/yolo</span> <span class="tok">--skill</span> <span class="tok">yolo</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/yolo --skill yolo" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude Code, Codex</p>
@@ -505,11 +505,11 @@
           <p class="card-tagline"><em>Audits a repo, then fixes it one test-first item at a time, across context resets.</em></p>
           <p class="card-desc">Builds a checklist of quality, security, functionality, CI, and performance issues and works through it with strict TDD. State lives in CHECKLIST.md and .agent/, so a fresh session picks up exactly where the last one stopped.</p>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">context-relay-tdd</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install context-relay-tdd --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
-            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/skills</span> <span class="tok">--skill</span> <span class="tok">context-relay-tdd</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/skills --skill context-relay-tdd" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">context-relay-tdd</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install context-relay-tdd --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/Astack</span> <span class="tok">--skill</span> <span class="tok">context-relay-tdd</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/Astack --skill context-relay-tdd" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude Code</p>
-          <p class="card-meta"><span>create / execute / continue</span><span class="sep">·</span><span>python helpers</span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/skills/tree/main/skills/context-relay-tdd" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
+          <p class="card-meta"><span>create / execute / continue</span><span class="sep">·</span><span>python helpers</span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/Astack/tree/main/skills/context-relay-tdd" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
         </article>
       </section>
       <section class="skill-group" aria-labelledby="cat-craft">
@@ -527,7 +527,7 @@
             <pre><code>$ node scripts/check.js test/fixtures/ai-sample.md&#10;test/fixtures/ai-sample.md: 19 finding(s)&#10;  [P0] P5-HASHTAG doc: 7 hashtags&#10;  [P0] P1-EMDASH L1: em dash&#10;  [P0] R1-CHATBOT L1: chatbot residue&#10;  [P0] S2-NOTJUSTX L1: &quot;not just X, it&#x27;s Y&quot;&#10;  ...&#10;$ node scripts/check.js test/fixtures/human-sample.md&#10;test/fixtures/human-sample.md: clean</code></pre>
           </figure>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">humanize-content</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install humanize-content --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">humanize-content</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install humanize-content --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
             <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/humanize-content</span> <span class="tok">--skill</span> <span class="tok">humanize-content</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/humanize-content --skill humanize-content" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude Code, Codex, OpenCode</p>
@@ -541,7 +541,7 @@
           <p class="card-tagline"><em>Builds HTML pages that do not read as generated.</em></p>
           <p class="card-desc">For docs, API references, runbooks, and portfolios. Picks from contrast-tested themes, ships light and dark mode and mobile layouts by default, and audits its own output against a list of AI design tells before you see it.</p>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">handcraft-html</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install handcraft-html --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">handcraft-html</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install handcraft-html --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
             <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/handcraft-html</span> <span class="tok">--skill</span> <span class="tok">handcraft-html</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/handcraft-html --skill handcraft-html" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude.ai, Claude Code, Codex, Antigravity, OpenCode, Copilot</p>
@@ -555,11 +555,11 @@
           <p class="card-tagline"><em>Senior frontend judgment for framework apps.</em></p>
           <p class="card-desc">For React, Next.js, Vue, Svelte, and Astro work in a real codebase. Reads the project first, sets design tokens before components, then checks accessibility and Core Web Vitals before calling it done. For static docs pages, use handcraft-html.</p>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">frontend-engineering</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install frontend-engineering --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
-            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/skills</span> <span class="tok">--skill</span> <span class="tok">claude-code-frontend-design</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/skills --skill claude-code-frontend-design" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">frontend-engineering</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install frontend-engineering --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/Astack</span> <span class="tok">--skill</span> <span class="tok">claude-code-frontend-design</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/Astack --skill claude-code-frontend-design" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude Code</p>
-          <p class="card-meta"><span>9-phase workflow</span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/skills/tree/main/skills/claude-code-frontend-design" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
+          <p class="card-meta"><span>9-phase workflow</span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/Astack/tree/main/skills/claude-code-frontend-design" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
         </article>
       </section>
       <section class="skill-group" aria-labelledby="cat-judgment">
@@ -573,19 +573,52 @@
           <p class="card-tagline"><em>Coaches a decision instead of making it for you.</em></p>
           <p class="card-desc">Asks for your view first, separates evidence from assumption, finds the one uncertainty that could flip the call, and designs the cheapest test for it. Ends with a decision memo and a review date.</p>
           <dl class="install">
-            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">judgment-coach</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/skills</span></code><button class="copy-btn" type="button" data-copy="/plugin install judgment-coach --marketplace adityaarakeri/skills" hidden>copy</button></dd></div>
-            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/skills</span> <span class="tok">--skill</span> <span class="tok">judgment-coach</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/skills --skill judgment-coach" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Claude Code</dt><dd><code><span class="tok">/plugin</span> <span class="tok">install</span> <span class="tok">judgment-coach</span> <span class="tok">--marketplace</span> <span class="tok">adityaarakeri/Astack</span></code><button class="copy-btn" type="button" data-copy="/plugin install judgment-coach --marketplace adityaarakeri/Astack" hidden>copy</button></dd></div>
+            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/Astack</span> <span class="tok">--skill</span> <span class="tok">judgment-coach</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/Astack --skill judgment-coach" hidden>copy</button></dd></div>
           </dl>
           <p class="skill-harness">Works with Claude Code, Codex</p>
-          <p class="card-meta"><span>decision journal</span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/skills/tree/main/skills/judgment-coach" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
+          <p class="card-meta"><span>decision journal</span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/Astack/tree/main/skills/judgment-coach" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
         </article>
       </section>
       <!-- catalog:end -->
+
+      <!-- Standalone skills: own repos, not in catalog.json, so not in the
+           /plugin marketplace. Hand-written; the generator does not touch it. -->
+      <section class="skill-group" aria-labelledby="cat-standalone">
+        <h2 class="group-title" id="cat-standalone">Standalone</h2>
+        <p class="group-blurb">Skills that live in their own repos, with their own installers and evals. Not in the <code>/plugin</code> marketplace yet; install with <code>npx skills</code>.</p>
+        <article class="skill" id="state-machine-audit">
+          <header class="skill-head">
+            <h3 class="skill-name">state-machine-audit</h3>
+            <span class="skill-count">1 skill</span>
+          </header>
+          <p class="card-tagline"><em>Finds state bugs and async races without touching your code.</em></p>
+          <p class="card-desc">Audits contradictory flags, unguarded status transitions, stale async responses, side effects that run before they succeed, and unchecked hydration from storage. Writes an evidence-backed REPORT.md with file locations and snippets, and leaves the fixes to you.</p>
+          <dl class="install">
+            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/state-machine-audit</span> <span class="tok">--skill</span> <span class="tok">state-machine-audit</span> <span class="tok">-g</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/state-machine-audit --skill state-machine-audit -g" hidden>copy</button></dd></div>
+          </dl>
+          <p class="skill-harness">Works with Claude Code, Codex, Cursor, Copilot, Gemini</p>
+          <p class="card-meta"><span>read-only audit</span><span class="sep">·</span><span>evals with planted bugs</span><span class="card-stars" data-repo="state-machine-audit" hidden></span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/state-machine-audit" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a><span class="sep">·</span><a class="go" href="https://adityaarakeri.github.io/state-machine-audit/" target="_blank" rel="noopener">showcase <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
+        </article>
+        <article class="skill" id="field-guide-builder">
+          <header class="skill-head">
+            <h3 class="skill-name">field-guide-builder</h3>
+            <span class="skill-count">1 skill</span>
+          </header>
+          <p class="card-tagline"><em>Answers "which open models fit this machine, and how do I run them?"</em></p>
+          <p class="card-desc">Researches current open-weight models for a given machine and builds a self-contained HTML guide plus a Markdown copy. Refresh mode snapshots the last guide, re-researches, and writes what changed. Schedule mode runs refreshes on a timer. Pairs with handcraft-html and humanize-content.</p>
+          <dl class="install">
+            <div class="install-row"><dt>Any agent</dt><dd><code><span class="tok">npx</span> <span class="tok">skills</span> <span class="tok">add</span> <span class="tok">adityaarakeri/field-guide-builder</span></code><button class="copy-btn" type="button" data-copy="npx skills add adityaarakeri/field-guide-builder" hidden>copy</button></dd></div>
+          </dl>
+          <p class="skill-harness">Plain SKILL.md, works with most agents</p>
+          <p class="card-meta"><span>build / refresh / schedule</span><span class="sep">·</span><span>python helpers</span><span class="card-stars" data-repo="field-guide-builder" hidden></span><span class="sep">·</span><a class="go" href="https://github.com/adityaarakeri/field-guide-builder" target="_blank" rel="noopener">github <span class="arrow" aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span></a></p>
+        </article>
+      </section>
     </main>
 
     <footer class="site-footer">
       <a href="/">&larr; adityaarakeri.me</a>
-      <span>Generated from <a href="https://github.com/adityaarakeri/skills/blob/main/catalog.json" target="_blank" rel="noopener">catalog.json<span class="sr-only"> (opens in new tab)</span></a></span>
+      <span>Generated from <a href="https://github.com/adityaarakeri/Astack/blob/main/catalog.json" target="_blank" rel="noopener">catalog.json<span class="sr-only"> (opens in new tab)</span></a></span>
     </footer>
 
   </div>
