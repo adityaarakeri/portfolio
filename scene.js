@@ -1,6 +1,7 @@
 // Both pages use the same scene, with scripts relative to this file.
 (() => {
-  const assets = document.currentScript.src;
+  // Carry the page's asset revision through to dynamically loaded scripts.
+  const assets = new URL(document.currentScript.src);
   const params = new URLSearchParams(location.search);
   const ascii = params.get('view') === 'ascii' || params.has('wx');
   document.documentElement.classList.toggle('ascii', ascii);
@@ -49,7 +50,9 @@
   for (const src of ['weather.js', ...scene]) {
     const script = document.createElement('script');
     script.async = false;
-    script.src = new URL(src, assets).href;
+    const url = new URL(src, assets);
+    url.search = assets.search;
+    script.src = url.href;
     document.body.append(script);
   }
 })();
