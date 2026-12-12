@@ -23,10 +23,6 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c0271b' d='M3 28V10h5V4h16v6h5v18h-7v-8H10v8zm7-14h12V9H10z'/%3E%3C/svg%3E">
   <script>
     const root = document.documentElement;
-    const params = new URLSearchParams(location.search);
-    const ascii = params.get('view') === 'ascii' || params.has('wx');
-    if (ascii) root.classList.add('ascii');
-    if (params.has('wx')) root.classList.add('weather');
     const scheme = matchMedia('(prefers-color-scheme: dark)');
     let choice;
     try { choice = localStorage.getItem('theme') } catch {}
@@ -43,7 +39,7 @@
 <nav aria-label="Main">
   <a class="logo" href="#top" aria-label="Aditya Arakeri home">AA</a>
   <a href="#projects">Projects</a>
-  <a href="skills/#top">Skills</a>
+  <a data-page href="skills/#top">Skills</a>
   <a href="#contact">Contact</a>
   <a class="view-switch" data-view href="?view=ascii" aria-label="Switch to ASCII view" title="Switch to ASCII view">
     <svg class="terminal" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
@@ -55,6 +51,7 @@
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
   </button>
 </nav>
+<script defer src="scene.js"></script>
 <script defer src="theme.js"></script>
 <main>
 <header class="hero">
@@ -67,21 +64,6 @@
       <a href="https://www.linkedin.com/in/adityaarakeri/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 1h22v22H1zM4 9v11h3.4V9zm1.7-5.5a2 2 0 1 0 0 4 2 2 0 1 0 0-4M10 9v11h3.3v-6c0-3.2 4-3.2 4 0v6h3.3v-7c0-5-5.2-5.3-7.3-2.5V9z"/></svg>LinkedIn</a>
       <a href="https://x.com/humbljedi" aria-label="X (formerly Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l13 18h-5ZM3 21l7.6-8.1M13.4 10.8 21 3"/></svg></a>
     </div>
-  </div>
-  <div class="bay">
-    <div class="sky-scene">
-    <canvas role="img" aria-label="Golden Gate Bridge over the misty bay"></canvas>
-    <button type="button" id="sky" aria-label="Switch to dark mode"></button>
-    </div>
-    <div class="weather-caption">
-      <button type="button" id="local-weather" aria-describedby="weather-info" title="GeoJS estimates your city from your IP. Open-Meteo provides the weather. Results are cached in this tab for 20 minutes.">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a4 4 0 0 1-.5-8 6.5 6.5 0 0 1 12.6-1A4.5 4.5 0 1 1 19 18Z"/></svg>
-        <span id="conditions" aria-live="polite">Local weather</span>
-      </button>
-      <span id="weather-info" hidden>GeoJS estimates your city from your IP. Open-Meteo provides the weather. Results are cached in this tab for 20 minutes.</span>
-      <a id="weather-source" href="https://open-meteo.com/" hidden>Open-Meteo</a>
-    </div>
-    <p id="wx" title="Live weather uses GeoJS for approximate IP location and Open-Meteo for conditions. This tab reuses results for 20 minutes.">$ wx → locating…</p>
   </div>
 </header>
 
@@ -126,10 +108,10 @@
 </details>
 </section>
 <section id="skills">
-  <div class="heading"><h2>Agent skills</h2><a class="more" href="skills/">Full catalog ↗</a></div>
+  <div class="heading"><h2>Agent skills</h2><a class="more" data-page href="skills/">Full catalog ↗</a></div>
 <p class="description">Astack includes 17 skills for coding agents across eight plugins. You can install four more skills separately.</p>
-<a class="row" href="skills/#security-skill-picker"><div><h3>security-skill-picker</h3><p>Picks security checks based on the code in your repository.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-<a class="row" href="skills/#handcraft-readme"><div><h3>handcraft-readme</h3><p>Drafts a README from your project’s entry points, manifests, and tests.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="row" data-page href="skills/#security-skill-picker"><div><h3>security-skill-picker</h3><p>Picks security checks based on the code in your repository.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a class="row" data-page href="skills/#handcraft-readme"><div><h3>handcraft-readme</h3><p>Drafts a README from your project’s entry points, manifests, and tests.</p></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </section>
 <section id="posts">
   <div class="heading"><h2>Writing</h2></div>
@@ -150,28 +132,5 @@
   </div>
   <a href="#top">Top ↑</a>
 </footer>
-<script>
-  const destination = new URL(location.href);
-  destination.hash = '';
-  destination.searchParams.delete('wx');
-  if (ascii) destination.searchParams.delete('view');
-  else destination.searchParams.set('view','ascii');
-  for (const link of document.querySelectorAll('[data-view]')) {
-    link.href = destination.href;
-    if (ascii) {
-      link.title = 'Switch to landscape view';
-      if (link.classList.contains('view-switch')) link.setAttribute('aria-label','Scene (landscape view)');
-    }
-  }
-  if (ascii) document.querySelector('#view').textContent = 'Landscape view';
-  const scene = params.has('wx') ? ['bay.js', 'ocean.js']
-    : [ascii ? 'ascii.js' : 'landscape.js', 'dive.js'];
-  for (const src of ['weather.js', ...scene]) {
-    const script = document.createElement('script');
-    script.async = false;
-    script.src = src;
-    document.body.append(script);
-  }
-</script>
 </body>
 </html>
