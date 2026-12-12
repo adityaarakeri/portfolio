@@ -151,12 +151,13 @@ footer {padding:28px 0 40px;flex-wrap:wrap;gap:4px 18px;font-size:.8rem}
 footer a,.social a {min-width:44px;justify-content:center;text-align:center}
 footer > a:last-child {margin-left:auto}
 @media(min-width:681px){footer .preferences + a {margin-left:16px}}
-.catalog {padding:44px 0}
-.catalog h1 {font-size:clamp(2rem, 1rem + 3vw, 3.25rem)}
+a.location {width:fit-content;min-height:44px}
+.entry {scroll-margin-top:20px}
+.entry h3 {overflow-wrap:anywhere}
 .command {display:flex;align-items:center;gap:12px;margin-top:10px;padding:4px 14px;background:var(--surface);border-radius:6px}
 code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
 .command button {font:.85rem var(--mono)}
-.entry:target h3 {color:var(--red)}
+.entry:target h3 a {color:var(--ocean-link,var(--red))}
 @media(max-width:560px){
   nav {font-size:.9rem;gap:clamp(6px,3vw,14px)}
   .intro {max-width:100%}
@@ -198,7 +199,7 @@ code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){:root * {transition:none}}
 [hidden],.short {display:none}
-.catalog + section .description, #cat-standalone > .description {margin-bottom:20px}
+#catalog .description, #cat-standalone > .description {margin-bottom:20px}
 .entry h3 a {display:inline-block;min-height:44px;align-content:center}
 @media(max-width:500px){
   .long {display:none}
@@ -273,16 +274,18 @@ code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
 }
 @media(max-width:760px) {.dive::before {opacity:.4}}
 .dive canvas {position:sticky;top:0;height:100vh;width:100%;aspect-ratio:auto}
-html:has(.dive) #projects {border:0}
+html:has(.dive) main > section:first-of-type {border:0}
 html:has(.dive) :is(section,footer) {
   --quiet:#384e54;
   --line:#29495524;
+  --surface:rgb(255 255 255 / 38%);
   --surface-link:#005955;
   --deep-link:#123865;
 }
 [data-theme=dark]:has(.dive) :is(section,footer) {
   --quiet:#bdced3;
   --line:#bbd8e023;
+  --surface:rgb(4 15 26 / 35%);
   --surface-link:#95f4de;
   --deep-link:#92bcff;
 }
@@ -296,7 +299,7 @@ html:has(.dive) :is(section,footer) {
     --ocean-link:color-mix(in srgb,var(--surface-link) calc(100% * var(--sunlight,1)),var(--deep-link));
   }
 }
-.dive ~ main section :is(a,summary):is(:hover,:focus-visible,:active),
+.dive ~ main section :is(a,summary,button):is(:hover,:focus-visible,:active),
 .dive ~ footer :is(a,button):is(:hover,:focus-visible,:active),
 .dive ~ main .row:is(:hover,:focus-visible,:active) h3 {
   color:var(--ocean-link);

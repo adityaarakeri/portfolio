@@ -37,20 +37,33 @@
 </head>
 <body id="top">
 <nav aria-label="Main">
-  <a class="logo" href="../" aria-label="Aditya Arakeri home">AA</a>
-  <a href="../#projects">Projects</a>
-  <a href="#top">Skills</a>
+  <a class="logo" data-page href="../" aria-label="Aditya Arakeri home">AA</a>
+  <a data-page href="../#projects">Projects</a>
+  <a href="#catalog" aria-current="page">Skills</a>
   <a href="#contact">Contact</a>
+  <a class="view-switch" data-view href="?view=ascii" aria-label="Switch to ASCII view" title="Switch to ASCII view">
+    <svg class="terminal" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+    <svg class="scenery" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="6" r="2.5"/><path d="m2 19 7-12 5 9 3-5 5 8Z"/></svg>
+    <span class="terminal">ASCII</span><span class="scenery">Scene</span>
+  </a>
   <button id="mode" aria-label="Dark mode" aria-pressed="false">
     <svg class="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
   </button>
 </nav>
+<script defer src="../scene.js"></script>
 <script defer src="../theme.js"></script>
 <main>
-<header class="catalog">
-  <h1>Agent skills</h1>
-  <p class="intro">I use these skills to review code and write docs. When I start a new session, they help the agent pick up where we left off.</p>
+<header class="hero">
+  <div>
+    <a class="location" data-page href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Aditya Arakeri</a>
+    <h1>Agent skills</h1>
+    <p class="intro">I use these skills to review code and write docs. When I start a new session, they help the agent pick up where we left off.</p>
+    <div class="social">
+      <a href="#catalog">Install Astack ↓</a>
+      <a href="#cat-standalone">Standalone skills ↓</a>
+    </div>
+  </div>
 </header>
 <section id="catalog">
   <div class="heading"><h2>Astack</h2><a class="more" href="https://github.com/adityaarakeri/Astack">Source ↗</a></div>
@@ -157,9 +170,14 @@
 </script>
 </main>
 <footer id="contact">
-  <a href="https://github.com/adityaarakeri">GitHub</a>
-  <a href="https://www.linkedin.com/in/adityaarakeri/">LinkedIn</a>
-  <a href="https://x.com/humbljedi">X</a>
+  <div class="profiles">
+    <a href="https://github.com/adityaarakeri">GitHub</a>
+    <a href="https://www.linkedin.com/in/adityaarakeri/">LinkedIn</a>
+    <a href="https://x.com/humbljedi">X</a>
+  </div>
+  <div class="preferences">
+    <a id="view" data-view href="?view=ascii">ASCII view</a>
+  </div>
   <a href="#top">Top ↑</a>
 </footer>
 

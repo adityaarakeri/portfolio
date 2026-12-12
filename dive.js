@@ -4,7 +4,8 @@
 (() => {
   const root = document.documentElement;
   const letters = root.classList.contains('ascii');
-  const projects = document.querySelector('#projects');
+  const firstSection = document.querySelector('main > section');
+  const threeUrl = new URL('vendor/three.min.js', document.currentScript.src);
   const water = document.createElement('div');
   water.className = 'dive';
   water.setAttribute('aria-hidden','true');
@@ -28,7 +29,7 @@
   const falloff = 830;
   function measureLight() {
     const surface = top - scrollY + 14;
-    const links = document.querySelectorAll('section a, section summary, footer a, footer button');
+    const links = document.querySelectorAll('section a, section summary, section button, footer a, footer button');
     const light = Array.from(links, link => {
       const box = link.getBoundingClientRect();
       const depth = Math.max(0, box.top + box.height / 2 - surface);
@@ -164,7 +165,7 @@
   addEventListener('scroll', shadeBeam, {passive:true});
 
   function measure() {
-    top = projects.offsetTop - 36;
+    top = firstSection.offsetTop - 36;
     height = document.body.offsetHeight - top;
     water.style.top = top + 'px';
     water.style.height = height + 'px';
@@ -191,7 +192,7 @@
       const context = canvas.getContext('webgl2',{alpha:true, antialias:true});
       if (!context) return;
       const script = document.createElement('script');
-      script.src = 'vendor/three.min.js';
+      script.src = threeUrl.href;
       script.onload = () => setup(canvas, context);
       document.head.append(script);
     }
@@ -220,7 +221,7 @@
     let width, margin;
     resize = () => {
       width = water.clientWidth;
-      margin = projects.getBoundingClientRect().left;
+      margin = firstSection.getBoundingClientRect().left;
       const ratio = Math.min(devicePixelRatio, 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(innerHeight * ratio);
