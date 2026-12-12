@@ -1,0 +1,337 @@
+/* JetBrains Mono (SIL OFL 1.1, see fonts/OFL.txt), self-hosted so no third party sees visitors. */
+@font-face {
+  font-family:"JetBrains Mono";
+  src:url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+}
+:root {
+  color-scheme:light;
+  --bg:#faf9f5; --surface:#f0eee6; --line:#dfd9ca; --ink:#1f1e1d; --quiet:#71695c; --red:#b04a2c;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --serif:"Times New Roman",Times,serif;
+}
+[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#1f1e1b; --surface:#262521; --line:#3a382f; --ink:#edeae2; --quiet:#a29c8e; --red:#e08d6d;
+}
+* {box-sizing:border-box}
+html {font-size:clamp(.94rem,.87rem + .18vw,1.0625rem)}
+body {width:min(1100px,88%);margin:auto;background:var(--bg);color:var(--ink);font:1rem/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a,button {color:inherit;text-decoration:none;transition:color .2s}
+a:hover,button:hover,summary:hover {color:var(--red)}
+:focus-visible {outline:2px solid var(--red);outline-offset:3px}
+button,summary {background:none;border:0;font:inherit;cursor:pointer;padding:0}
+nav,footer,.social,.heading,nav a,.social a,.location,button,.row,.more {display:flex;align-items:center}
+nav,footer,.heading {justify-content:space-between}
+nav {height:76px;gap:clamp(12px,3vw,36px);font-size:.94rem;font-weight:500}
+nav a,button,.social a,.more,footer a,summary {min-height:44px;align-content:center}
+.logo {margin-right:auto;font:italic 2rem var(--serif);letter-spacing:-.17em;min-width:44px}
+.logo:after {content:".";color:var(--red);margin-left:.09em}
+button {justify-content:center;min-width:44px}
+#mode {margin-right:-12px}
+.view-switch {
+  gap:6px;
+  justify-content:center;
+  min-width:44px;
+  color:var(--quiet);
+  font:450 .78rem var(--mono);
+}
+.view-switch svg {width:18px;height:18px}
+.view-switch + #mode {margin-left:clamp(-22px,-1.5vw,-6px)}
+.ascii .terminal,html:not(.ascii) .scenery {display:none}
+@media(max-width:460px){
+  .view-switch svg {display:none}
+  nav:has(.view-switch) {gap:clamp(4px,calc(10vw - 26px),14px)}
+  .view-switch + #mode {margin-left:0}
+}
+svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[data-theme=dark] .moon,[data-theme=light] .sun {display:none}
+.hero {display:grid;align-items:center;padding:38px 0 46px;gap:18px}
+.location,.meta,.more,footer,small,code,.label {font:.85rem/1.5 var(--mono);color:var(--quiet)}
+.location {gap:7px;font-size:.8rem}
+.location svg {width:15px}
+h1,h2,h3,p {margin:0}
+h1,h2 {font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.037em}
+h1 {font-size:clamp(2.85rem,13vw,5.2rem);margin:18px 0 24px}
+h2 {font-size:clamp(1.65rem,3vw,2.35rem);letter-spacing:-.035em}
+h3 {font:550 1.06rem/1.5 var(--mono);letter-spacing:-.03em}
+.row:hover h3,.row:focus-visible h3,.location svg {color:var(--red)}
+.intro {font-size:clamp(1.08rem,1.48vw,1.16rem);line-height:1.68;max-width:min(40ch,92%);color:var(--quiet);text-wrap:pretty}
+.social {gap:26px;margin-top:23px;font-size:.93rem;font-weight:500}
+.social a {gap:7px}
+.social svg {width:18px}
+.bay {position:relative;min-width:0}
+html:not(.weather) #wx {display:none}
+.sky-scene {position:relative}
+.weather .weather-caption {display:none}
+.weather-caption {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:0 12px;
+  font:.78rem/1.5 var(--mono);
+  color:var(--quiet);
+}
+#local-weather {gap:8px;max-width:100%;overflow-wrap:anywhere}
+#local-weather svg {width:17px;flex:none}
+#weather-source:not([hidden]) {display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+html:not(.weather) .sky-scene {pointer-events:none}
+#sky {
+  pointer-events:auto;
+  transition:box-shadow .3s;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  aspect-ratio:1;
+  min-height:44px;
+  border-radius:50%;
+}
+#sky:hover {box-shadow:0 0 36px 6px #ffc47930}
+[data-theme=dark] #sky:hover {box-shadow:0 0 36px 6px #fff4cd1c}
+#wx {
+  display:block;
+  margin:2px 0 0;
+  text-align:right;
+  max-width:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font:.8rem/1.4 var(--mono);
+  color:var(--quiet);
+}
+/* Keep the previous page intact underneath the expanding new theme. */
+:root:active-view-transition * {transition:none}
+::view-transition-old(root), ::view-transition-new(root) {
+  animation:none;
+  mix-blend-mode:normal;
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-new(root) {
+    animation:theme-reveal 620ms cubic-bezier(.3,0,.16,1) both;
+  }
+  @keyframes theme-reveal {
+    from {clip-path:circle(0 at var(--reveal-origin))}
+    to {clip-path:circle(var(--reveal-radius) at var(--reveal-origin))}
+  }
+}
+canvas {display:block;width:100%;aspect-ratio:1.5}
+section,footer {border-top:1px solid var(--line);padding:40px 0 52px;scroll-margin-top:10px}
+.heading {margin-bottom:16px;gap:10px}
+.more {gap:7px;color:var(--ink);font-size:.8rem}
+.row {gap:16px;padding:24px 0}
+.row p {text-wrap:pretty}
+#posts .row div {font-size:1.06rem;line-height:1.55;text-wrap:pretty}
+#skills .description {max-width:60ch}
+#skills .row:first-of-type {margin-top:8px}
+.row+.row,details,.entry {border-top:1px solid var(--line)}
+.row p,.entry p,.description {color:var(--quiet);font-size:1rem;line-height:1.65;margin-top:6px}
+.row div {flex:1}
+.pixel {width:22px;height:22px;fill:var(--red);stroke:none;flex:none}
+.arrow {width:17px;height:17px;stroke-width:1.5;opacity:.65;transition:transform .2s,opacity .2s;flex:none}
+.row:is(:hover,:focus-visible) .arrow {opacity:1}
+@media(prefers-reduced-motion:no-preference) {
+  a:hover .arrow {transform:translate(2px,-2px)}
+  #skills a:hover .arrow {transform:translateX(3px)}
+}
+.meta {display:none}
+details {padding:10px 0 0}
+summary {font-size:1rem;font-weight:500}
+.entry {padding:22px 0}
+.entry p,.description {max-width:70ch}
+.entry small {display:block;margin:5px 0}
+footer {padding:28px 0 40px;flex-wrap:wrap;gap:4px 18px;font-size:.8rem}
+.profiles,.preferences {display:flex;align-items:center;gap:18px}
+.preferences {margin-left:auto}
+@media(max-width:680px){
+  footer:has(.preferences) {justify-content:flex-start}
+  .profiles {width:100%}
+  .preferences {margin-left:0}
+}
+footer a,.social a {min-width:44px;justify-content:center;text-align:center}
+footer > a:last-child {margin-left:auto}
+@media(min-width:681px){footer .preferences + a {margin-left:16px}}
+.catalog {padding:44px 0}
+.catalog h1 {font-size:clamp(2rem, 1rem + 3vw, 3.25rem)}
+.command {display:flex;align-items:center;gap:12px;margin-top:10px;padding:4px 14px;background:var(--surface);border-radius:6px}
+code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
+.command button {font:.85rem var(--mono)}
+.entry:target h3 {color:var(--red)}
+@media(max-width:560px){
+  nav {font-size:.9rem;gap:clamp(6px,3vw,14px)}
+  .intro {max-width:100%}
+  .heading .more {font-size:.75rem}
+  .row {gap:12px;align-items:flex-start}
+  .row p {font-size:1rem}
+  #projects .row {display:grid;grid-template-columns:22px 1fr 18px;gap:6px 10px}
+  #projects .row div {display:contents}
+  #projects .row p {grid-row:2;grid-column:2/-1;margin:0}
+  #projects .row .pixel {margin-top:2px}
+  #projects .row h3 {overflow-wrap:anywhere}
+  .pixel {width:20px;height:20px}
+  .arrow {margin-top:5px;width:16px}
+  .social {gap:18px;font-size:.95rem}
+}
+@media(min-width:760px){
+  nav {height:96px;font-size:.94rem}
+  .hero {grid-template-columns:45% 55%;gap:0;padding:32px 0 58px}
+  h1 {font-size:min(6.2vw,4.85rem)}
+  .hero > div:first-child {position:relative;z-index:1}
+  .bay {width:110%;margin-left:-5%}
+  .ascii .bay {width:100%;margin:0}
+  .weather .hero {padding-bottom:120px}
+  .hero .intro {max-width:min(38ch,90%)}
+  .row {gap:24px;padding:29px 0}
+  #skills .row:last-child,#posts .row:last-child {padding-bottom:8px}
+  .heading {margin-bottom:20px}
+  #posts .row {padding:24px 0}
+  #posts .row div {max-width:64ch}
+  #posts .meta {font-size:.79rem}
+  .dive ~ main section,.dive ~ footer {width:min(940px,100%);margin-inline:auto}
+  .meta {display:block;margin-left:auto}
+  section {padding:58px 0 68px}
+  .entry small {float:right;margin-left:20px}
+  .location,.more {font-size:.85rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  html {scroll-behavior:smooth}
+}
+@media(prefers-reduced-motion:reduce){:root * {transition:none}}
+[hidden],.short {display:none}
+.catalog + section .description, #cat-standalone > .description {margin-bottom:20px}
+.entry h3 a {display:inline-block;min-height:44px;align-content:center}
+@media(max-width:500px){
+  .long {display:none}
+  .short {display:inline}
+  .more {white-space:nowrap}
+
+}
+
+/* The dive: one fixed ASCII canvas behind the content, plus a depth gauge. */
+.ocean {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.depth {
+  position:fixed;
+  left:12px;
+  bottom:12px;
+  z-index:2;
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter:blur(4px);
+  font:.72rem/1.45 var(--mono);
+  color:var(--quiet);
+  white-space:pre;
+  pointer-events:none;
+}
+/* With a wide left margin the gauge moves to the middle of it, level with the depth it reads. */
+.depth.side {top:50%;bottom:auto;transform:translateY(-50%);left:16px;border:0;background:none;backdrop-filter:none}
+@media(max-width:759px) {.weather .hero {padding-bottom:76px}}
+@media(max-width:1450px) {.depth {display:none}}
+@media print {.ocean,.depth {display:none}}
+/* The reading column is its own calm surface. The ocean flows around it, and its
+   edges feather into the water instead of ending in a hard line. */
+.weather main > section, .weather body > footer {
+  --panel:color-mix(in srgb, var(--bg) 92%, transparent);
+  --feather:min(40px, 3vw);
+  background:var(--panel);
+  box-shadow:calc(-1 * var(--feather)) 0 var(--feather) var(--panel), var(--feather) 0 var(--feather) var(--panel);
+}
+
+/* The sky sets the mood of the whole page, not just the bridge. */
+[data-theme=light][data-wx=cloudy] {--bg:#f4f5f7;--surface:#ececef}
+[data-theme=light][data-wx=fog] {--bg:#f2f2f0;--surface:#e9e9e6;--quiet:#6a6a68}
+[data-theme=light][data-wx=drizzle],[data-theme=light][data-wx=rain] {--bg:#eef2f6;--surface:#e4e9ef}
+[data-theme=light][data-wx=storm] {--bg:#e4e7ee;--surface:#d9dde6;--line:#c8ccd6}
+[data-theme=light][data-wx=snow] {--bg:#f7f9fc;--surface:#edf1f7}
+[data-theme=dark][data-wx=cloudy] {--bg:#111214;--surface:#191a1d}
+[data-theme=dark][data-wx=fog] {--bg:#141515;--surface:#1c1d1d}
+[data-theme=dark][data-wx=drizzle],[data-theme=dark][data-wx=rain] {--bg:#0b0f15;--surface:#131922}
+[data-theme=dark][data-wx=storm] {--bg:#090b11;--surface:#11141d;--line:#252a36}
+[data-theme=dark][data-wx=snow] {--bg:#10131a;--surface:#181c25}
+
+/* The water starts just above the first section. The gradient also works without WebGL. */
+.dive {
+  position:absolute;
+  inset:0 0 auto;
+  z-index:-1;
+  pointer-events:none;
+  overflow:clip;
+  background:linear-gradient(transparent, #e9f1ef 165px, #d8e6e6 44%, #c3d6de 100%);
+  --shade:#42768a;
+}
+.dive::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse 105% 74% at 48% 22%,transparent 38%,var(--shade) 125%);
+  mask-image:linear-gradient(transparent, #0006 45%, #000a);
+}
+[data-theme=dark] .dive {
+  background:linear-gradient(transparent,#1b3035 165px,#122730 44%,#0a1827);
+  --shade:#020912;
+}
+@media(max-width:760px) {.dive::before {opacity:.4}}
+.dive canvas {position:sticky;top:0;height:100vh;width:100%;aspect-ratio:auto}
+html:has(.dive) #projects {border:0}
+html:has(.dive) :is(section,footer) {
+  --quiet:#384e54;
+  --line:#29495524;
+  --surface-link:#005955;
+  --deep-link:#123865;
+}
+[data-theme=dark]:has(.dive) :is(section,footer) {
+  --quiet:#bdced3;
+  --line:#bbd8e023;
+  --surface-link:#95f4de;
+  --deep-link:#92bcff;
+}
+/* Cooler light reaches the lower sections. Keep the text contrast independent
+   of the much fainter pool of light behind the active row. */
+.dive ~ :is(main,footer) :is(a,summary,button) {
+  --ocean-link:var(--deep-link);
+}
+@supports (color:color-mix(in srgb, blue, teal)) {
+  .dive ~ :is(main,footer) :is(a,summary,button) {
+    --ocean-link:color-mix(in srgb,var(--surface-link) calc(100% * var(--sunlight,1)),var(--deep-link));
+  }
+}
+.dive ~ main section :is(a,summary):is(:hover,:focus-visible,:active),
+.dive ~ footer :is(a,button):is(:hover,:focus-visible,:active),
+.dive ~ main .row:is(:hover,:focus-visible,:active) h3 {
+  color:var(--ocean-link);
+  outline-color:var(--ocean-link);
+}
+.dive ~ main .pixel {fill:var(--ocean-link)}
+/* The radial falloff reaches transparency before the edge of the light. */
+.ocean-light {
+  position:fixed;
+  top:-110px;
+  left:-270px;
+  width:540px;
+  height:220px;
+  pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#edffff,#edffff55 50%,transparent 98%);
+  opacity:calc(var(--immersion,0) * (.09 + .36 * var(--sunlight,1)));
+  transition:opacity .16s ease-out;
+}
+[data-theme=dark] .ocean-light {
+  background:radial-gradient(ellipse closest-side,#63d6ff,#63d6ff55 50%,transparent 98%);
+  opacity:calc(var(--immersion,0) * (.035 + .09 * var(--sunlight,1)));
+}
+.dive ~ main .row h3 {transition:color .2s}
+@media (prefers-reduced-motion:reduce) {
+  .ocean-light {display:none}
+  .dive ~ main .row h3 {transition:none}
+}
+@media print {.dive {display:none}}
+@media (prefers-reduced-motion:reduce) {html:not(.ascii) .dive canvas {display:none}}
+@media (prefers-reduced-motion:reduce) {.swim-control {display:none}}
+.wake {
+  position:fixed;
+  inset:0;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+@media print, (prefers-reduced-motion:reduce) {.wake {display:none}}
