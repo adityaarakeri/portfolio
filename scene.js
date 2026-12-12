@@ -47,7 +47,7 @@
   if (ascii) document.querySelector('#view').textContent = 'Landscape view';
   const scene = params.has('wx') ? ['bay.js', 'ocean.js']
     : [ascii ? 'ascii.js' : 'landscape.js', 'dive.js'];
-  for (const src of ['weather.js', ...scene]) {
+  for (const src of ['weather.js', ...scene, 'surf.js']) {
     const script = document.createElement('script');
     script.async = false;
     const url = new URL(src, assets);

@@ -64,7 +64,7 @@ h3 {font:550 1.06rem/1.5 var(--mono);letter-spacing:-.03em}
 .bay {position:relative;min-width:0}
 html:not(.weather) #wx {display:none}
 .sky-scene {position:relative}
-.weather .weather-caption {display:none}
+.weather .weather-caption:not(.ocean-sound) {display:none}
 .weather-caption {
   display:flex;
   align-items:center;
