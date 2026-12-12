@@ -268,6 +268,10 @@ code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
   background:radial-gradient(ellipse 105% 74% at 48% 22%,transparent 38%,var(--shade) 125%);
   mask-image:linear-gradient(transparent, #0006 45%, #000a);
 }
+/* Give ASCII and the static fallback a distinct surface without the wave shader. */
+[data-theme=light]:is(.ascii,:not(:has(.dive canvas))) .dive {
+  background:linear-gradient(transparent 14px,#bde1e1 15px,#e9f1ef 165px,#d8e6e6 44%,#c3d6de 100%);
+}
 [data-theme=dark] .dive {
   background:linear-gradient(transparent,#1b3035 165px,#122730 44%,#0a1827);
   --shade:#020912;

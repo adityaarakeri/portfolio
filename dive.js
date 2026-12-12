@@ -239,7 +239,7 @@
           const front = Math.abs(x-splashX)-age*100;
           const crest = age<1.5 ? Math.cos(front*.07)*Math.exp(-Math.abs(front)/60)*(1-age/1.5) : 0;
           const wave = Math.sin(x*.033 + time*.45) + .65*crest;
-          ctx.globalAlpha = .24 + .12*Math.min(1,Math.max(-1,wave));
+          ctx.globalAlpha = (night ? .24 : .64) + .12*Math.min(1,Math.max(-1,wave));
           ctx.fillText(x%64 ? '~' : '~~',x,18-offset+wave*3);
         }
       }
@@ -302,7 +302,7 @@
             wave+=2.4*pulse*(1.-smoothstep(20.,120.,y));
           }
           float d=y-14.-wave;
-          if(d<0.) discard;
+          if(d<0. && (night>.5 || d<-.5)) discard;
           float a=x+y*.28+offset*.13;
           float bands=sin(a*.017+sin(a*.007)*1.65)*.5+.5;
           float fine=sin(a*.12+sin(a*.052)*2.)*.5+.5;
@@ -312,6 +312,13 @@
           float edge=smoothstep(.16,.5,abs(screen.x-.5));
           float alpha=(.145*rays+.13*ripple+.30*crest+.08*exp(-d/85.))*(.32+.68*edge);
           vec3 tint=mix(vec3(.98,1.,1.),vec3(.50,.73,.75),crest*.6+ripple*.25);
+          // Keep the daylight waterline visible even where the rays fade behind text.
+          if(night<.5){
+            float shallows=.45*crest+.28*exp(-d/78.);
+            alpha+=shallows*(1.-alpha);
+            tint=mix(tint,vec3(.12,.58,.63),shallows/max(alpha,.00001));
+            alpha*=smoothstep(-.5,.5,d);
+          }
           gl_FragColor=vec4(mix(tint,vec3(.54,.85,.93),night),alpha);
         }
       `
