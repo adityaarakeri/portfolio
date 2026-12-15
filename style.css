@@ -78,6 +78,26 @@ html:not(.weather) #wx {display:none}
 #local-weather svg {width:17px;flex:none}
 #weather-source:not([hidden]) {display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 html:not(.weather) .sky-scene {pointer-events:none}
+/* A full-width sky from the top of the page to the waterline. The gradient stands alone
+   without WebGL. With it, the bridge moves into the sky and its still print steps aside. */
+.open-sky {
+  position:absolute;
+  inset:0 0 auto;
+  z-index:-2;
+  overflow:clip;
+  pointer-events:none;
+  background:linear-gradient(#92adb9,#c5d0d4 44%,#e8e6dc 70%,#e0d6c4);
+}
+[data-theme=dark] .open-sky {background:linear-gradient(#0c1218,#19232b 60%,#2c383f)}
+.open-sky canvas {width:100%;height:100%;aspect-ratio:auto;animation:sky-opens .9s ease-out}
+@keyframes sky-opens {from {opacity:0}}
+.bay canvas {transition:opacity .9s ease-out}
+.sky-open .bay canvas {opacity:0}
+/* Text over the sky needs more contrast than text on paper. */
+html:has(.open-sky) :is(nav,.hero) {--quiet:#283442;--red:#7d2a13}
+[data-theme=dark]:has(.open-sky) :is(nav,.hero) {--quiet:#d5daf0;--red:#ffb08f}
+@media print {.open-sky {display:none}}
+@media (prefers-reduced-motion:reduce) {.open-sky canvas {animation:none}}
 #sky {
   pointer-events:auto;
   transition:box-shadow .3s;
@@ -258,7 +278,7 @@ code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
   z-index:-1;
   pointer-events:none;
   overflow:clip;
-  background:linear-gradient(transparent, #e9f1ef 165px, #d8e6e6 44%, #c3d6de 100%);
+  background:linear-gradient(transparent 14px, #a6bcbf 15px, #c7d6d6 70px, #b3c7cc 34%, #9cb5bf 100%);
   --shade:#42768a;
 }
 .dive::before {
@@ -268,15 +288,19 @@ code {flex:1;overflow-wrap:anywhere;color:var(--ink)}
   background:radial-gradient(ellipse 105% 74% at 48% 22%,transparent 38%,var(--shade) 125%);
   mask-image:linear-gradient(transparent, #0006 45%, #000a);
 }
-/* Give ASCII and the static fallback a distinct surface without the wave shader. */
-[data-theme=light]:is(.ascii,:not(:has(.dive canvas))) .dive {
+/* ASCII keeps a paler sea, so the characters stand out. */
+[data-theme=light].ascii .dive {
   background:linear-gradient(transparent 14px,#bde1e1 15px,#e9f1ef 165px,#d8e6e6 44%,#c3d6de 100%);
 }
 [data-theme=dark] .dive {
-  background:linear-gradient(transparent,#1b3035 165px,#122730 44%,#0a1827);
+  background:linear-gradient(transparent 14px,#253f47 15px,#1f343d 70px,#132630 35%,#09131c);
   --shade:#020912;
 }
+[data-theme=dark].ascii .dive {background:linear-gradient(transparent,#1b3035 165px,#122730 44%,#0a1827)}
 @media(max-width:760px) {.dive::before {opacity:.4}}
+html:not(.ascii) .dive::before {display:none}
+/* The shader paints its own water and leaves the sky clear above the waves. */
+@media (prefers-reduced-motion:no-preference) {.dive.live {background:none !important}}
 .dive canvas {position:sticky;top:0;height:100vh;width:100%;aspect-ratio:auto}
 html:has(.dive) main > section:first-of-type {border:0}
 html:has(.dive) :is(section,footer) {
@@ -286,12 +310,27 @@ html:has(.dive) :is(section,footer) {
   --surface-link:#005955;
   --deep-link:#123865;
 }
+/* Deeper colors for the richer water of the landscape view. */
+html:not(.ascii):has(.dive) :is(section,footer) {
+  --quiet:#102b34;
+  --line:#0b3a4a3d;
+  --surface:rgb(255 255 255 / 42%);
+  --surface-link:#00403f;
+  --deep-link:#0a2450;
+}
 [data-theme=dark]:has(.dive) :is(section,footer) {
   --quiet:#bdced3;
   --line:#bbd8e023;
   --surface:rgb(4 15 26 / 35%);
   --surface-link:#95f4de;
   --deep-link:#92bcff;
+}
+[data-theme=dark]:not(.ascii):has(.dive) :is(section,footer) {
+  --quiet:#d3e3e6;
+  --line:#bbe4ea38;
+  --surface:rgb(4 15 26 / 42%);
+  --surface-link:#a8f9e5;
+  --deep-link:#a6c9ff;
 }
 /* Cooler light reaches the lower sections. Keep the text contrast independent
    of the much fainter pool of light behind the active row. */
