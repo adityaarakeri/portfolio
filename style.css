@@ -60,6 +60,7 @@ h3 {font:550 1.06rem/1.5 var(--mono);letter-spacing:-.03em}
 .intro {font-size:clamp(1.08rem,1.48vw,1.16rem);line-height:1.68;max-width:min(40ch,92%);color:var(--quiet);text-wrap:pretty}
 .social {gap:26px;margin-top:23px;font-size:.93rem;font-weight:500}
 .social a {gap:7px}
+.social.catalog-links {flex-wrap:wrap;row-gap:0}
 .social svg {width:18px}
 .bay {position:relative;min-width:0}
 html:not(.weather) #wx {display:none}
@@ -158,6 +159,10 @@ section,footer {border-top:1px solid var(--line);padding:40px 0 52px;scroll-marg
 details {padding:10px 0 0}
 summary {font-size:1rem;font-weight:500}
 .entry {padding:22px 0}
+.pack {margin-top:18px}
+.pack details[open] {padding-bottom:16px}
+.pack summary {overflow-wrap:anywhere}
+.pack p {margin-top:0}
 .entry p,.description {max-width:70ch}
 .entry small {display:block;margin:5px 0}
 footer {padding:28px 0 40px;flex-wrap:wrap;gap:4px 18px;font-size:.8rem}

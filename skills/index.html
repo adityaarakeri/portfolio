@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agent skills | Aditya Arakeri</title>
+  <title>Astack and agent skills | Aditya Arakeri</title>
   <meta name="description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with four more skills available separately." />
   <link rel="canonical" href="https://adityaarakeri.me/skills/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aditya Arakeri" />
   <meta property="og:url" content="https://adityaarakeri.me/skills/" />
-  <meta property="og:title" content="Agent skills | Aditya Arakeri" />
+  <meta property="og:title" content="Astack and agent skills | Aditya Arakeri" />
   <meta property="og:description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with four more skills available separately." />
   <meta property="og:image" content="https://adityaarakeri.me/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Aditya Arakeri, Engineer, Technical Leader and Builder" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Agent skills | Aditya Arakeri" />
+  <meta name="twitter:title" content="Astack and agent skills | Aditya Arakeri" />
   <meta name="twitter:description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with four more skills available separately." />
   <meta name="twitter:image" content="https://adityaarakeri.me/og-image.png" />
   <meta name="twitter:image:alt" content="Aditya Arakeri, Engineer, Technical Leader and Builder" />
@@ -57,17 +57,18 @@
 <header class="hero">
   <div>
     <a class="location" data-page href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Aditya Arakeri</a>
-    <h1>Agent skills</h1>
-    <p class="intro">I use these skills to review code and write docs. When I start a new session, they help the agent pick up where we left off.</p>
-    <div class="social">
+    <h1>Astack</h1>
+    <p class="intro">My collection of 17 skills for coding agents. Install all eight plugins together or choose the skills you need for testing, code review, and writing docs.</p>
+    <div class="social catalog-links">
       <a href="#catalog">Install Astack ↓</a>
       <a href="#cat-standalone">Standalone skills ↓</a>
+      <a href="https://www.skills.sh/adityaarakeri">Installs on skills.sh ↗</a>
     </div>
   </div>
 </header>
 <section id="catalog">
-  <div class="heading"><h2>Astack</h2><a class="more" href="https://github.com/adityaarakeri/Astack">Source ↗</a></div>
-<p class="description">Astack includes 17 skills in eight plugins. Use either command to install the bundle, or scroll down to install individual plugins. <a href="https://github.com/adityaarakeri/Astack/blob/main/install.sh"><u>Read the script</u></a> before running it.</p>
+  <div class="heading"><h2>Install Astack</h2><a class="more" href="https://github.com/adityaarakeri/Astack">Source ↗</a></div>
+<p class="description">Use the shell installer below or run the second command in Claude Code. <a href="https://github.com/adityaarakeri/Astack/blob/main/install.sh"><u>Read the script</u></a> before running it.</p>
 <div class="command"><code>curl -fsSLO https://raw.githubusercontent.com/adityaarakeri/Astack/main/install.sh &amp;&amp; sh install.sh -g</code><button hidden aria-live="polite">Copy</button></div>
 <div class="command"><code>/plugin install astack --marketplace adityaarakeri/Astack</code><button hidden aria-live="polite">Copy</button></div>
 </section>
@@ -75,13 +76,65 @@
   <div class="heading"><h2>Engineering</h2></div>
 <article class="entry" id="senior-agent-skills">
   <h3><a href="https://github.com/adityaarakeri/senior-agent-skills">senior-agent-skills ↗</a></h3>
-  <p>Ten skills for planning changes, writing tests, debugging, refactoring, and reviewing code.</p>
+  <p>Install all ten engineering skills below, or expand a skill for its own install command.</p>
 <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills</code><button hidden aria-live="polite">Copy</button></div>
 <div class="command"><code>/plugin install senior-agent-skills --marketplace adityaarakeri/Astack</code><button hidden aria-live="polite">Copy</button></div>
+<div class="pack">
+  <details id="evaluate-ai-changes">
+    <summary>evaluate-ai-changes</summary>
+    <p>Compares quality, safety, latency, and cost when a model, prompt, or retrieval pipeline changes. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/evaluate-ai-changes/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill evaluate-ai-changes</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="debug-protocol">
+    <summary>debug-protocol</summary>
+    <p>Reproduces a bug and tests one explanation at a time. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/debug-protocol/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill debug-protocol</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="dead-code-audit">
+    <summary>dead-code-audit</summary>
+    <p>Ranks potentially unused code by confidence and flags uncertain cases for review. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/dead-code-audit/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill dead-code-audit</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="repo-recon">
+    <summary>repo-recon</summary>
+    <p>Maps entry points, dependencies, and test commands before editing an unfamiliar repository. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/repo-recon/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill repo-recon</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="plan-first">
+    <summary>plan-first</summary>
+    <p>Breaks complex changes into steps and identifies risks before implementation. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/plan-first/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill plan-first</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="tdd-loop">
+    <summary>tdd-loop</summary>
+    <p>Writes a failing test, implements the fix, then refactors with the test passing. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/tdd-loop/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill tdd-loop</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="safe-refactor">
+    <summary>safe-refactor</summary>
+    <p>Restructures code in small steps and checks behavior after each change. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/safe-refactor/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill safe-refactor</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="self-review">
+    <summary>self-review</summary>
+    <p>Reviews the final diff for bugs, regressions, and missing tests. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/self-review/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill self-review</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="verify-done">
+    <summary>verify-done</summary>
+    <p>Runs the relevant checks and reports the evidence behind a completion claim. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/verify-done/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill verify-done</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+  <details id="git-hygiene">
+    <summary>git-hygiene</summary>
+    <p>Groups related changes into focused commits and flags risky Git operations. <a href="https://github.com/adityaarakeri/senior-agent-skills/blob/main/skills/git-hygiene/SKILL.md"><u>Source ↗</u></a></p>
+    <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills --skill git-hygiene</code><button hidden aria-live="polite">Copy</button></div>
+  </details>
+</div>
 </article>
 <article class="entry" id="context-relay-tdd">
   <h3><a href="https://github.com/adityaarakeri/Astack/tree/main/skills/context-relay-tdd">context-relay-tdd ↗</a></h3>
-  <p>Saves a list of failing tests and fixes for the next session.</p>
+  <p>Audits a repository, writes a failing test for each issue, and records progress so another session can resume the fixes.</p>
 <div class="command"><code>npx skills add adityaarakeri/Astack --skill context-relay-tdd</code><button hidden aria-live="polite">Copy</button></div>
 <div class="command"><code>/plugin install context-relay-tdd --marketplace adityaarakeri/Astack</code><button hidden aria-live="polite">Copy</button></div>
 </article>
@@ -132,12 +185,12 @@
 <p class="description">Install these separately from Astack.</p>
 <article class="entry" id="security-skill-picker">
   <h3><a href="https://github.com/adityaarakeri/security-skill-picker">security-skill-picker ↗</a></h3>
-  <p>Picks skills for a read-only security review based on the code in your repository.</p>
-<div class="command"><code>npx skills add adityaarakeri/security-skill-picker --skill security-skill-picker --agent claude-code</code><button hidden aria-live="polite">Copy</button></div>
+  <p>Matches security review skills to your repository and verifies local copies against independent approvals before a review.</p>
+<div class="command"><code>npx -y skills@1.10.1 add adityaarakeri/security-skill-picker --skill security-skill-picker --agent codex claude-code --copy -y</code><button hidden aria-live="polite">Copy</button></div>
 </article>
 <article class="entry" id="state-machine-audit">
   <h3><a href="https://github.com/adityaarakeri/state-machine-audit">state-machine-audit ↗</a></h3>
-  <p>Looks for inconsistent states and race conditions without editing the code.</p>
+  <p>Traces state changes across async operations and saved data. Writes a REPORT.md with the failure scenario, relevant code, and a proposed fix.</p>
 <div class="command"><code>npx skills add adityaarakeri/state-machine-audit --skill state-machine-audit -g</code><button hidden aria-live="polite">Copy</button></div>
 </article>
 <article class="entry" id="field-guide-builder">
