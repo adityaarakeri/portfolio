@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Astack and agent skills | Aditya Arakeri</title>
-  <meta name="description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with four more skills available separately." />
+  <meta name="description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with five more skills available separately." />
   <link rel="canonical" href="https://adityaarakeri.me/skills/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Aditya Arakeri" />
   <meta property="og:url" content="https://adityaarakeri.me/skills/" />
   <meta property="og:title" content="Astack and agent skills | Aditya Arakeri" />
-  <meta property="og:description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with four more skills available separately." />
+  <meta property="og:description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with five more skills available separately." />
   <meta property="og:image" content="https://adityaarakeri.me/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Aditya Arakeri, Engineer, Technical Leader and Builder" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Astack and agent skills | Aditya Arakeri" />
-  <meta name="twitter:description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with four more skills available separately." />
+  <meta name="twitter:description" content="Installation commands for Aditya Arakeri’s coding agent skills. Astack includes 17 skills in eight plugins, with five more skills available separately." />
   <meta name="twitter:image" content="https://adityaarakeri.me/og-image.png" />
   <meta name="twitter:image:alt" content="Aditya Arakeri, Engineer, Technical Leader and Builder" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c0271b' d='M3 28V10h5V4h16v6h5v18h-7v-8H10v8zm7-14h12V9H10z'/%3E%3C/svg%3E">
@@ -58,7 +58,7 @@
   <div>
     <a class="location" data-page href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Aditya Arakeri</a>
     <h1>Astack</h1>
-    <p class="intro">My collection of 17 skills for coding agents. Install all eight plugins together or choose the skills you need for testing, code review, and writing docs.</p>
+    <p class="intro">I use these skills to test changes, review code, and write docs. Astack bundles 17 skills in eight plugins. Five more are available separately.</p>
     <div class="social catalog-links">
       <a href="#catalog">Install Astack ↓</a>
       <a href="#cat-standalone">Standalone skills ↓</a>
@@ -68,15 +68,16 @@
 </header>
 <section id="catalog">
   <div class="heading"><h2>Install Astack</h2><a class="more" href="https://github.com/adityaarakeri/Astack">Source ↗</a></div>
-<p class="description">Use the shell installer below or run the second command in Claude Code. <a href="https://github.com/adityaarakeri/Astack/blob/main/install.sh"><u>Read the script</u></a> before running it.</p>
+<p class="description">The shell installer requires Node.js 22.20+ and installs seven plugins. <a href="https://github.com/adityaarakeri/Astack/blob/main/install.sh"><u>Read the script</u></a> before running it.</p>
 <div class="command"><code>curl -fsSLO https://raw.githubusercontent.com/adityaarakeri/Astack/main/install.sh &amp;&amp; sh install.sh -g</code><button hidden aria-live="polite">Copy</button></div>
+<p class="description">In Claude Code 2.1.275 or later, install all eight plugins, including <a href="#yolo"><u>yolo</u></a>.</p>
 <div class="command"><code>/plugin install astack --marketplace adityaarakeri/Astack</code><button hidden aria-live="polite">Copy</button></div>
 </section>
 <section id="cat-engineering">
   <div class="heading"><h2>Engineering</h2></div>
 <article class="entry" id="senior-agent-skills">
   <h3><a href="https://github.com/adityaarakeri/senior-agent-skills">senior-agent-skills ↗</a></h3>
-  <p>Install all ten engineering skills below, or expand a skill for its own install command.</p>
+  <p>Ten skills for planning, testing, and reviewing changes. The repo includes 36 evaluation cases. Install the set or expand a skill to install it separately.</p>
 <div class="command"><code>npx skills add adityaarakeri/senior-agent-skills</code><button hidden aria-live="polite">Copy</button></div>
 <div class="command"><code>/plugin install senior-agent-skills --marketplace adityaarakeri/Astack</code><button hidden aria-live="polite">Copy</button></div>
 <div class="pack">
@@ -148,7 +149,7 @@
   <div class="heading"><h2>Writing and design</h2></div>
 <article class="entry" id="handcraft-readme">
   <h3><a href="https://github.com/adityaarakeri/handcraft-readme">handcraft-readme ↗</a></h3>
-  <p>Checks manifests, tests, and entry points before drafting a GitHub README.</p>
+  <p>Drafts a README from the repo’s manifests, tests, and entry points. Choose a custom SVG banner, ASCII art, or a plain heading.</p>
 <div class="command"><code>npx skills add adityaarakeri/handcraft-readme</code><button hidden aria-live="polite">Copy</button></div>
 <div class="command"><code>/plugin install handcraft-readme --marketplace adityaarakeri/Astack</code><button hidden aria-live="polite">Copy</button></div>
 </article>
@@ -183,9 +184,16 @@
 <section id="cat-standalone">
   <div class="heading"><h2>Standalone skills</h2></div>
 <p class="description">Install these separately from Astack.</p>
+<article class="entry" id="make-smith">
+  <h3><a href="https://github.com/adityaarakeri/make-smith">make-smith ↗</a></h3>
+  <p>Finds your project’s build and test commands and turns them into Makefile targets. It can also add a help menu to an existing Makefile.</p>
+<div class="command"><code>npx skills add adityaarakeri/make-smith</code><button hidden aria-live="polite">Copy</button></div>
+  <p>For Google Antigravity, install the plugin directly.</p>
+<div class="command"><code>agy plugin install https://github.com/adityaarakeri/make-smith</code><button hidden aria-live="polite">Copy</button></div>
+</article>
 <article class="entry" id="security-skill-picker">
   <h3><a href="https://github.com/adityaarakeri/security-skill-picker">security-skill-picker ↗</a></h3>
-  <p>Matches security review skills to your repository and verifies local copies against independent approvals before a review.</p>
+  <p>Matches review skills to your repo and verifies local copies against approved versions. Scan changed files for a quick check or compare full scans to see where coverage has changed.</p>
 <div class="command"><code>npx -y skills@1.10.1 add adityaarakeri/security-skill-picker --skill security-skill-picker --agent codex claude-code --copy -y</code><button hidden aria-live="polite">Copy</button></div>
 </article>
 <article class="entry" id="state-machine-audit">
